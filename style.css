@@ -1,0 +1,2307 @@
+
+/* ===================================== */
+/* MOVEFIT - FOLHA DE ESTILO COMPLETA    */
+/* ===================================== */
+
+
+/* CONFIGURAÇÕES GERAIS */
+
+:root {
+    --verde: #39F514;
+    --preto: #0A0A0A;
+    --verde-escuro: #0C2111;
+    --cinza: #1E1E1E;
+    --texto: #F5F5F5;
+    --texto-secundario: #A0A0A0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    scrollbar-color: var(--verde) #101010;
+}
+
+body {
+    background-color: var(--preto);
+    color: var(--texto);
+    font-family: 'Montserrat', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.container {
+    width: 91%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+::selection {
+    background-color: var(--verde);
+    color: var(--preto);
+}
+
+
+/* BARRA DE ROLAGEM */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--verde);
+    border-radius: 10px;
+}
+
+
+/* CABEÇALHO */
+
+header {
+    background-color: rgba(16, 16, 16, 0.96);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 4.5%;
+    gap: 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #39F51420;
+}
+
+.logo {
+    width: 190px;
+    transition: transform 0.4s, filter 0.4s;
+}
+
+.logo:hover {
+    transform: scale(1.07);
+    filter: drop-shadow(0 0 10px #39F51470);
+}
+
+
+/* MENU DE NAVEGAÇÃO */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    position: relative;
+    padding: 7px 0;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--verde);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--verde);
+    box-shadow: 0 0 10px var(--verde);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+body:has(#inicio:target) nav a[href="#inicio"],
+body:has(#planos:target) nav a[href="#planos"],
+body:has(#estrutura:target) nav a[href="#estrutura"],
+body:has(#sobre:target) nav a[href="#sobre"],
+body:has(#contato:target) nav a[href="#contato"] {
+    color: var(--verde);
+}
+
+
+/* BOTÕES */
+
+.botao {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+    background-color: var(--verde);
+    color: var(--preto);
+    padding: 13px 28px;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.botao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #FFFFFF80,
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.botao:not(:disabled):hover::before {
+    left: 150%;
+}
+
+.botao:not(:disabled):hover {
+    background-color: #72FF58;
+    box-shadow: 0 0 25px #39F51470;
+    transform: translateY(-4px);
+}
+
+.botao:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+.botao i {
+    transition: transform 0.3s;
+}
+
+.botao:hover i {
+    transform: translateX(4px);
+}
+
+.botao:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* BANNER PRINCIPAL */
+
+.banner {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    align-items: center;
+    background-color: #111111;
+    overflow: hidden;
+}
+
+.banner-texto {
+    padding: 65px 8.5%;
+    animation: aparecer 0.9s ease both;
+}
+
+.banner h1 {
+    font-size: clamp(35px, 4.5vw, 70px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.banner p {
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+
+.banner > img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    animation: aparecer 1.2s ease both;
+}
+
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* BENEFÍCIOS */
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: var(--verde-escuro);
+    padding: 35px 4.5%;
+    text-align: center;
+    gap: 25px;
+    animation: aparecer 1.3s ease both;
+}
+
+.beneficios > div {
+    transition: transform 0.3s ease;
+}
+
+.beneficios > div:hover {
+    transform: translateY(-7px);
+}
+
+.icone {
+    display: block;
+    color: var(--verde);
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 15px;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.beneficios > div:hover .icone,
+.card:hover .icone {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 10px #39F514);
+}
+
+.beneficios h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.beneficios p {
+    font-size: 12px;
+}
+
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.card {
+    position: relative;
+    background-color: var(--cinza);
+    border: 1px solid #292929;
+    border-radius: 7px;
+    padding: 25px;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease,
+        background-color 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--verde);
+    background-color: #232923;
+    box-shadow: 0 8px 30px #39F51420;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.icone-card {
+    color: var(--verde);
+    font-size: 25px;
+    margin-bottom: 18px;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.card:hover .icone-card {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 8px var(--verde));
+}
+
+
+/* DIFERENCIAIS */
+
+.diferenciais {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.diferenciais .card h3 {
+    color: var(--verde);
+}
+
+
+/* SEÇÕES COM IMAGEM E TEXTO */
+
+.duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.institucional {
+    padding-top: 45px;
+    padding-bottom: 25px;
+}
+
+.imagem-efeito {
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.institucional img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.6s, filter 0.6s;
+}
+
+.imagem-efeito:hover img {
+    transform: scale(1.07);
+    filter: brightness(1.15);
+}
+
+.institucional p {
+    margin-bottom: 15px;
+}
+
+.institucional .botao {
+    margin-top: 10px;
+    min-width: 220px;
+}
+
+
+/* TÍTULOS DAS SEÇÕES */
+
+.titulo-secao {
+    background-color: var(--verde-escuro);
+    padding: 35px 4.5%;
+    border-top: 1px solid #39F51415;
+    border-bottom: 1px solid #39F51415;
+}
+
+.titulo-secao h2,
+.banner-secao h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.titulo-secao h2 {
+    margin-bottom: 8px;
+}
+
+
+/* PLANOS */
+
+.planos {
+    padding-top: 55px;
+    padding-bottom: 60px;
+    align-items: stretch;
+}
+
+.plano {
+    display: flex;
+    flex-direction: column;
+    min-height: 370px;
+    padding: 30px;
+}
+
+.plano h3 {
+    font-size: 20px;
+}
+
+.icone-plano {
+    color: var(--verde);
+    font-size: 30px;
+    margin-bottom: 20px;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.plano:hover .icone-plano {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 8px var(--verde));
+}
+
+.preco {
+    color: var(--verde);
+    font-size: clamp(24px, 2.5vw, 35px);
+    font-weight: 800;
+    margin: 10px 0 25px;
+    transition: text-shadow 0.3s;
+}
+
+.preco span {
+    font-size: 17px;
+}
+
+.plano:hover .preco {
+    text-shadow: 0 0 15px #39F51470;
+}
+
+.plano ul {
+    list-style: none;
+    margin-bottom: 35px;
+}
+
+.plano li {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.plano li::before {
+    content: "✓";
+    color: var(--verde);
+    font-weight: 800;
+    margin-right: 10px;
+}
+
+.plano .botao {
+    width: 100%;
+    margin-top: auto;
+}
+
+.plano:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 0 30px #39F51430;
+}
+
+.destaque {
+    border: 2px solid var(--verde);
+    box-shadow: 0 0 18px #39F51420;
+    transform: scale(1.04);
+}
+
+.destaque:hover {
+    transform: scale(1.06) translateY(-6px);
+}
+
+.selo {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--verde);
+    color: var(--preto);
+    padding: 7px 25px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    animation: brilho-selo 3s infinite;
+}
+
+@keyframes brilho-selo {
+
+    0%, 100% {
+        box-shadow: 0 0 5px #39F51450;
+    }
+
+    50% {
+        box-shadow: 0 0 18px #39F51490;
+    }
+
+}
+
+
+/* BANNERS DAS SEÇÕES */
+
+.banner-secao {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    align-items: center;
+    background-color: #111111;
+}
+
+.banner-secao > div {
+    padding: 35px 8.5%;
+}
+
+.banner-secao img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+
+/* GALERIA INTERATIVA */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 35px;
+    padding-bottom: 50px;
+}
+
+.foto {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 5px;
+    border: 1px solid #222222;
+    cursor: zoom-in;
+    transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.foto img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.5s, filter 0.5s;
+}
+
+.foto:hover,
+.foto:focus-visible {
+    border-color: var(--verde);
+    box-shadow: 0 0 20px #39F51440;
+}
+
+.foto:hover img,
+.foto:focus-visible img {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+}
+
+.foto-legenda {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 25px 15px 15px;
+    background: linear-gradient(transparent, #000000E6);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.foto-legenda i {
+    color: var(--verde);
+    font-size: 20px;
+}
+
+.foto:hover .foto-legenda,
+.foto:focus-visible .foto-legenda {
+    transform: translateY(0);
+}
+
+
+/* AMPLIAÇÃO DAS IMAGENS */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+body:has(.lightbox:target) {
+    overflow: hidden;
+}
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--verde);
+    box-shadow: 0 0 35px #39F51430;
+    animation: ampliar 0.4s ease;
+}
+
+@keyframes ampliar {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+.fechar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 45px;
+    transition: color 0.3s;
+}
+
+.anterior,
+.proxima {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--verde);
+    font-size: 35px;
+    padding: 15px;
+    transition: color 0.3s;
+}
+
+.anterior {
+    left: 20px;
+}
+
+.proxima {
+    right: 20px;
+}
+
+.fechar:hover,
+.anterior:hover,
+.proxima:hover {
+    color: #FFFFFF;
+}
+
+
+/* SOBRE NÓS */
+
+#sobre .institucional {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.valores {
+    background-color: var(--verde-escuro);
+    padding: 30px 0;
+    margin-bottom: 40px;
+}
+
+.valores .icone {
+    font-size: 38px;
+}
+
+
+/* PERGUNTAS FREQUENTES */
+
+.faq {
+    padding-top: 25px;
+    padding-bottom: 60px;
+    max-width: 1100px;
+}
+
+.faq > h2 {
+    font-size: 35px;
+}
+
+.faq > p {
+    margin-bottom: 30px;
+}
+
+.faq details {
+    background-color: var(--cinza);
+    border: 1px solid #333333;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.faq details:hover,
+.faq details[open] {
+    border-color: var(--verde);
+    box-shadow: 0 0 15px #39F51415;
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "+";
+    color: var(--verde);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.faq details[open] summary {
+    color: var(--verde);
+}
+
+.faq details[open] summary::after {
+    content: "−";
+}
+
+.faq details p {
+    padding: 0 22px 22px;
+    animation: aparecer 0.3s ease;
+}
+
+
+/* CONTATO */
+
+.contato {
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+.informacoes h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--verde);
+    margin-bottom: 10px;
+}
+
+.informacoes p {
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+}
+
+.informacoes h3 i {
+    transition: transform 0.3s;
+}
+
+.informacoes h3:hover i {
+    transform: scale(1.2);
+}
+
+
+/* FORMULÁRIO */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    background-color: #101010;
+    color: var(--texto);
+    border: 1px solid #666666;
+    border-radius: 4px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        background-color 0.3s;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: var(--verde);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    background-color: #142014;
+    border-color: var(--verde);
+    box-shadow: 0 0 12px #39F51440;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #999999;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background-color: #1E1E1E;
+    color: white;
+}
+
+form .botao {
+    width: 100%;
+}
+
+.aviso-formulario {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* MAPA */
+
+.mapa {
+    overflow: hidden;
+    border-radius: 5px;
+    min-height: 300px;
+    border: 1px solid #292929;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.mapa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.mapa:hover {
+    border-color: var(--verde);
+    box-shadow: 0 0 20px #39F51430;
+}
+
+.mapa:hover img {
+    transform: scale(1.05);
+}
+
+
+/* RODAPÉ */
+
+footer {
+    background-color: var(--verde-escuro);
+    padding: 35px 4.5%;
+    border-top: 1px solid #39F51425;
+}
+
+.rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo-rodape {
+    width: 220px;
+    margin-bottom: 10px;
+    transition: filter 0.3s;
+}
+
+.logo-rodape:hover {
+    filter: drop-shadow(0 0 10px #39F51460);
+}
+
+.rodape p {
+    font-size: 12px;
+}
+
+
+/* REDES SOCIAIS */
+
+.redes-sociais {
+    display: flex;
+    gap: 15px;
+}
+
+.redes-sociais a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--verde);
+    border-radius: 50%;
+    color: var(--verde);
+    font-size: 23px;
+    transition: all 0.3s ease;
+}
+
+.redes-sociais a:hover {
+    background-color: var(--verde);
+    color: var(--preto);
+    transform: translateY(-6px) scale(1.1);
+    box-shadow: 0 0 20px #39F51470;
+}
+
+
+/* BOTÕES FLUTUANTES */
+
+.botoes-flutuantes {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* VOLTAR AO TOPO */
+
+.voltar-topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--cinza);
+    color: var(--verde);
+    border: 1px solid var(--verde);
+    font-size: 20px;
+    transition: all 0.3s;
+}
+
+.voltar-topo:hover {
+    background-color: var(--verde);
+    color: var(--preto);
+    transform: translateY(-4px);
+}
+
+
+/* WHATSAPP FLUTUANTE */
+
+.whatsapp-flutuante {
+    width: 58px;
+    height: 58px;
+    background-color: var(--verde);
+    color: var(--preto);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 0 20px #39F51460;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-flutuante:hover {
+    transform: scale(1.12);
+    background-color: #72FF58;
+    box-shadow: 0 0 30px #39F514;
+}
+
+
+/* ACESSIBILIDADE */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 5px;
+}
+
+
+/* RESPONSIVIDADE - TABLET */
+
+@media (max-width: 1000px) {
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .cards {
+        gap: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .duas-colunas {
+        gap: 30px;
+    }
+
+    .foto img {
+        height: 180px;
+    }
+
+    .preco {
+        font-size: 24px;
+    }
+
+    .preco span {
+        font-size: 12px;
+    }
+
+    .rodape {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+}
+
+
+/* RESPONSIVIDADE - CELULAR */
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    header {
+        position: relative;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .logo {
+        width: 170px;
+    }
+
+    .banner,
+    .banner-secao,
+    .duas-colunas,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-texto {
+        padding: 45px 6%;
+    }
+
+    .banner h1 {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .banner > img {
+        height: 280px;
+    }
+
+    .beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .beneficios h3 {
+        font-size: 12px;
+    }
+
+    .beneficios .icone {
+        font-size: 32px;
+    }
+
+    .planos {
+        gap: 35px;
+    }
+
+    .plano {
+        min-height: 330px;
+    }
+
+    .preco {
+        font-size: 32px;
+    }
+
+    .preco span {
+        font-size: 17px;
+    }
+
+    .destaque {
+        transform: none;
+    }
+
+    .destaque:hover {
+        transform: translateY(-5px);
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .foto img {
+        height: 160px;
+    }
+
+    .foto-legenda {
+        transform: translateY(0);
+        font-size: 10px;
+        padding: 20px 10px 10px;
+    }
+
+    .foto-legenda i {
+        font-size: 14px;
+    }
+
+    .institucional img {
+        height: 240px;
+    }
+
+    .banner-secao img {
+        height: 200px;
+    }
+
+    .faq > h2 {
+        font-size: 28px;
+    }
+
+    .faq summary {
+        font-size: 13px;
+        padding: 18px;
+    }
+
+    .mapa {
+        height: 300px;
+    }
+
+    .rodape {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo-rodape {
+        margin: 0 auto 15px;
+    }
+
+    .botoes-flutuantes {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .whatsapp-flutuante {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+    }
+
+    .voltar-topo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lightbox {
+        padding: 25px;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+    }
+
+    .anterior,
+    .proxima {
+        font-size: 22px;
+        padding: 8px;
+    }
+
+    .anterior {
+        left: 2px;
+    }
+
+    .proxima {
+        right: 2px;
+    }
+
+    footer {
+        padding-bottom: 100px;
+    }
+
+}
+
+
+/* CELULARES MENORES */
+
+@media (max-width: 380px) {
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .foto img {
+        height: 200px;
+    }
+
+    .botao {
+        padding: 12px 18px;
+    }
+
+}
+
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ====================================== */
+/* VOLT - AVATAR VIRTUAL MOVEFIT           */
+/* ====================================== */
+
+.volt-avatar {
+    position: fixed;
+    bottom: 0;
+    left: 15px;
+    display: flex;
+    align-items: flex-end;
+    z-index: 998;
+}
+
+
+/* CONTROLE DO BALÃO */
+
+#volt-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+
+/* PERSONAGEM */
+
+.volt-personagem {
+    position: relative;
+    display: block;
+    width: 210px;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.4s ease;
+}
+
+.volt-personagem img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px #39F51480);
+    animation: volt-flutuar 4s ease-in-out infinite;
+}
+
+.volt-personagem:hover {
+    transform: scale(1.05);
+}
+
+.volt-personagem:hover img {
+    filter: drop-shadow(0 0 20px #39F514);
+}
+
+#volt-toggle:focus-visible + .volt-personagem {
+    outline: 2px solid #39F514;
+    outline-offset: 5px;
+}
+
+
+/* ANIMAÇÃO DO VOLT */
+
+@keyframes volt-flutuar {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* BALÃO DE FALA */
+
+.volt-balao {
+    position: relative;
+    width: 310px;
+    margin-left: -15px;
+    margin-bottom: 35px;
+    padding: 22px;
+    background-color: #101510;
+    border: 2px solid #39F514;
+    border-radius: 22px;
+    box-shadow: 0 0 25px #39F51440;
+    transition: all 0.35s ease;
+}
+
+
+/* PONTA DO BALÃO */
+
+.volt-balao::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 45px;
+    width: 20px;
+    height: 20px;
+    background-color: #101510;
+    border-left: 2px solid #39F514;
+    border-bottom: 2px solid #39F514;
+    transform: rotate(45deg);
+}
+
+
+/* ABRIR E FECHAR */
+
+#volt-toggle:not(:checked) ~ .volt-balao {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-15px) scale(0.9);
+    pointer-events: none;
+}
+
+#volt-toggle:checked ~ .volt-balao {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+
+/* BOTÃO FECHAR */
+
+.volt-fechar {
+    position: absolute;
+    top: 7px;
+    right: 13px;
+    color: #39F514;
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.volt-fechar:hover {
+    transform: rotate(90deg);
+    color: white;
+}
+
+
+/* TEXTO DO BALÃO */
+
+.volt-balao h3 {
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    padding-right: 12px;
+}
+
+.volt-balao h3 span {
+    color: #39F514;
+    text-shadow: 0 0 12px #39F51450;
+}
+
+.volt-balao p {
+    color: #D5D5D5;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* OPÇÕES INTERATIVAS */
+
+.volt-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.volt-opcoes a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #0A0A0A;
+    border: 1px solid #39F51480;
+    border-radius: 25px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.volt-opcoes a i {
+    color: #39F514;
+    font-size: 18px;
+}
+
+.volt-opcoes .seta {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+.volt-opcoes a:hover {
+    background-color: #39F514;
+    color: #0A0A0A;
+    box-shadow: 0 0 15px #39F51460;
+    transform: translateX(3px);
+}
+
+.volt-opcoes a:hover i {
+    color: #0A0A0A;
+}
+
+.volt-opcoes a:active {
+    transform: scale(0.96);
+}
+
+
+/* RESPONSIVIDADE - CELULAR */
+
+@media (max-width: 768px) {
+
+    .volt-avatar {
+        left: 5px;
+        bottom: 0;
+    }
+
+    .volt-personagem {
+        width: 105px;
+    }
+
+    .volt-balao {
+        position: absolute;
+        bottom: 115px;
+        left: 10px;
+        width: min(260px, calc(100vw - 35px));
+        margin: 0;
+        padding: 18px;
+    }
+
+    .volt-balao::before {
+        left: 35px;
+        top: auto;
+        bottom: -12px;
+        transform: rotate(-45deg);
+    }
+
+    .volt-balao h3 {
+        font-size: 16px;
+    }
+
+    .volt-balao p {
+        font-size: 12px;
+    }
+
+    .volt-opcoes a {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+}
+
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .volt-personagem img {
+        animation: none;
+    }
+
+    .volt-personagem,
+    .volt-balao,
+    .volt-opcoes a {
+        transition: none;
+    }
+
+}
+/* VOLT - AUMENTAR AO PASSAR O MOUSE */
+
+.volt-personagem {
+    width: 100px;
+    flex-shrink: 0;
+    transition: width 0.4s ease;
+    transform: none;
+}
+
+/* AUMENTAR O VOLT */
+
+.volt-personagem:hover {
+    width: 210px;
+    transform: none;
+}
+
+/* IMAGEM ORIGINAL */
+
+.volt-personagem img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* NÃO BLOQUEAR A NAVEGAÇÃO DO SITE */
+
+.volt-avatar {
+    pointer-events: none;
+}
+
+.volt-personagem,
+.volt-balao {
+    pointer-events: auto;
+}
+
+#volt-toggle:not(:checked) ~ .volt-balao {
+    display: none;
+}
+
+/* TAMANHO NO CELULAR */
+
+@media (max-width: 768px) {
+
+    .volt-personagem {
+        width: 65px;
+    }
+
+    .volt-personagem:hover {
+        width: 110px;
+    }
+
+}
+
+/* VOLT - AUMENTAR AO PASSAR O MOUSE */
+
+.volt-personagem {
+    width: 100px;
+    flex-shrink: 0;
+    transition: width 0.4s ease;
+    transform: none;
+}
+
+/* AUMENTAR O VOLT */
+
+.volt-personagem:hover {
+    width: 210px;
+    transform: none;
+}
+
+/* IMAGEM ORIGINAL */
+
+.volt-personagem img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* NÃO BLOQUEAR A NAVEGAÇÃO DO SITE */
+
+.volt-avatar {
+    pointer-events: none;
+}
+
+.volt-personagem,
+.volt-balao {
+    pointer-events: auto;
+}
+
+#volt-toggle:not(:checked) ~ .volt-balao {
+    display: none;
+}
+
+/* TAMANHO NO CELULAR */
+
+@media (max-width: 768px) {
+
+    .volt-personagem {
+        width: 65px;
+    }
+
+    .volt-personagem:hover {
+        width: 110px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .volt-personagem {
+        transition: none;
+    }
+
+}
+
+/* ========================================= */
+/* VOLT - MASCOTE VIRTUAL MOVEFIT             */
+/* ========================================= */
+
+.volt-avatar {
+    position: fixed;
+    bottom: 0;
+    left: 15px;
+    display: flex;
+    align-items: flex-end;
+    z-index: 998;
+    pointer-events: none;
+}
+
+
+/* CONTROLE INVISÍVEL */
+
+#volt-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+
+/* PERSONAGEM - TAMANHO NORMAL */
+
+.volt-personagem {
+    position: relative;
+    display: block;
+    width: 100px;
+    flex-shrink: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 2;
+    transition: width 0.4s ease;
+}
+
+
+/* AUMENTAR AO PASSAR O MOUSE */
+
+.volt-personagem:hover {
+    width: 210px;
+}
+
+
+/* MANTER GRANDE COM O BALÃO ABERTO */
+
+#volt-toggle:checked ~ .volt-personagem {
+    width: 210px;
+}
+
+
+/* IMAGEM ORIGINAL DO VOLT */
+
+.volt-personagem img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px #39F51460);
+    animation: volt-flutuar 4s ease-in-out infinite;
+    transition: filter 0.4s ease;
+}
+
+.volt-personagem:hover img {
+    filter: drop-shadow(0 0 20px #39F514);
+}
+
+
+/* ANIMAÇÃO FLUTUANTE */
+
+@keyframes volt-flutuar {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+}
+
+
+/* ========================================= */
+/* BALÃO DE FALA DO VOLT                      */
+/* ========================================= */
+
+.volt-balao {
+    display: none;
+    position: relative;
+    box-sizing: border-box;
+    width: 310px;
+    max-height: 85vh;
+    margin-left: 5px;
+    margin-bottom: 25px;
+    padding: 22px;
+    background-color: #101510;
+    border: 2px solid #39F514;
+    border-radius: 22px;
+    box-shadow: 0 0 25px #39F51440;
+    pointer-events: auto;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #39F514 #101510;
+}
+
+
+/* ABRIR BALÃO */
+
+#volt-toggle:checked ~ .volt-balao {
+    display: block;
+    animation: volt-aparecer 0.4s ease;
+}
+
+
+/* FECHAR BALÃO */
+
+#volt-toggle:not(:checked) ~ .volt-balao {
+    display: none;
+}
+
+
+/* ANIMAÇÃO DO BALÃO */
+
+@keyframes volt-aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+/* BOTÃO FECHAR */
+
+.volt-fechar {
+    position: absolute;
+    top: 7px;
+    right: 13px;
+    color: #39F514;
+    font-size: 28px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.volt-fechar:hover {
+    transform: rotate(90deg);
+    color: #FFFFFF;
+}
+
+
+/* TÍTULO */
+
+.volt-balao h3 {
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    padding-right: 12px;
+}
+
+.volt-balao h3 span {
+    color: #39F514;
+    text-shadow: 0 0 12px #39F51450;
+}
+
+
+/* TEXTO */
+
+.volt-balao p {
+    color: #D5D5D5;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+
+/* ========================================= */
+/* OPÇÕES INTERATIVAS DO VOLT                 */
+/* ========================================= */
+
+.volt-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.volt-opcoes a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #0A0A0A;
+    border: 1px solid #39F51480;
+    border-radius: 25px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.volt-opcoes a i {
+    color: #39F514;
+    font-size: 18px;
+}
+
+.volt-opcoes .seta {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+.volt-opcoes a:hover {
+    background-color: #39F514;
+    color: #0A0A0A;
+    box-shadow: 0 0 15px #39F51460;
+    transform: translateX(3px);
+}
+
+.volt-opcoes a:hover i {
+    color: #0A0A0A;
+}
+
+.volt-opcoes a:active {
+    transform: scale(0.96);
+}
+
+
+/* ========================================= */
+/* VOLT - CAIXA DE DÚVIDAS                    */
+/* ========================================= */
+
+.volt-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #39F51440;
+}
+
+
+/* TÍTULO DA CAIXA DE DÚVIDAS */
+
+.volt-formulario label {
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* CAMPO DE TEXTO */
+
+.volt-formulario textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 75px;
+    max-height: 150px;
+    padding: 12px;
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    border: 1px solid #39F51470;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.volt-formulario textarea::placeholder {
+    color: #888888;
+}
+
+.volt-formulario textarea:focus {
+    border-color: #39F514;
+    box-shadow: 0 0 12px #39F51440;
+}
+
+
+/* BOTÃO ENVIAR DÚVIDA */
+
+.volt-formulario button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px;
+    background-color: #39F514;
+    color: #0A0A0A;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.volt-formulario button:hover {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 15px #39F51460;
+}
+
+.volt-formulario button:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================= */
+/* FORMULÁRIO DE CONTATO - BOTÃO DE ENVIO     */
+/* ========================================= */
+
+.btn-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    background-color: #39F514;
+    color: #0A0A0A;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #2BD810;
+    box-shadow: 0 0 20px #39F51460;
+    transform: translateY(-2px);
+}
+
+.btn-enviar:active {
+    transform: scale(0.98);
+}
+
+
+/* ========================================= */
+/* JANELA DE CONFIRMAÇÃO DE ENVIO             */
+/* ========================================= */
+
+.confirmacao-envio {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* EXIBIR CONFIRMAÇÃO */
+
+.confirmacao-envio:target {
+    display: flex;
+}
+
+
+/* CAIXA CENTRAL */
+
+.confirmacao-caixa {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    background-color: #101510;
+    border: 2px solid #39F514;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 35px #39F51440;
+    animation: confirmacao-aparecer 0.4s ease;
+}
+
+
+/* ÍCONE DE SUCESSO */
+
+.confirmacao-caixa > i {
+    color: #39F514;
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+
+/* TÍTULO DA CONFIRMAÇÃO */
+
+.confirmacao-caixa h2 {
+    color: #39F514;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+
+/* TEXTO DA CONFIRMAÇÃO */
+
+.confirmacao-caixa p {
+    color: #D5D5D5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+
+/* BOTÃO VOLTAR AO SITE */
+
+.confirmacao-caixa a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 25px;
+    background-color: #39F514;
+    color: #0A0A0A;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.confirmacao-caixa a:hover {
+    background-color: #FFFFFF;
+    box-shadow: 0 0 20px #39F51460;
+}
+
+
+/* ANIMAÇÃO DA CONFIRMAÇÃO */
+
+@keyframes confirmacao-aparecer {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* VOLT NA CONFIRMAÇÃO DE DÚVIDAS */
+
+.volt-confirmacao {
+    width: 130px;
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #39F51460);
+}
+
+
+/* ========================================= */
+/* ACESSIBILIDADE                            */
+/* ========================================= */
+
+#volt-toggle:focus-visible ~ .volt-personagem {
+    outline: 2px solid #39F514;
+    outline-offset: 5px;
+}
+
+.volt-formulario button:focus-visible,
+.btn-enviar:focus-visible,
+.volt-opcoes a:focus-visible,
+.confirmacao-caixa a:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+
+/* ========================================= */
+/* RESPONSIVIDADE - CELULARES                 */
+/* ========================================= */
+
+@media (max-width: 768px) {
+
+    .volt-avatar {
+        left: 5px;
+        bottom: 0;
+    }
+
+    .volt-personagem {
+        width: 65px;
+    }
+
+    .volt-personagem:hover {
+        width: 110px;
+    }
+
+    #volt-toggle:checked ~ .volt-personagem {
+        width: 110px;
+    }
+
+    .volt-balao {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 10px;
+        width: min(280px, calc(100vw - 30px));
+        max-height: 60vh;
+        overflow-y: auto;
+        margin: 0;
+        padding: 18px;
+    }
+
+    .volt-balao h3 {
+        font-size: 16px;
+    }
+
+    .volt-balao p {
+        font-size: 12px;
+    }
+
+    .volt-opcoes a {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .volt-formulario textarea {
+        min-height: 60px;
+        font-size: 12px;
+    }
+
+    .confirmacao-caixa {
+        padding: 25px;
+    }
+
+    .confirmacao-caixa h2 {
+        font-size: 22px;
+    }
+
+    .volt-confirmacao {
+        width: 100px;
+    }
+
+}
+
+
+/* EVITAR HOVER PERMANENTE NO CELULAR */
+
+@media (hover: none) {
+
+    .volt-personagem:hover {
+        width: 100px;
+    }
+
+}
+
+@media (hover: none) and (max-width: 768px) {
+
+    .volt-personagem:hover {
+        width: 65px;
+    }
+
+    #volt-toggle:checked ~ .volt-personagem {
+        width: 110px;
+    }
+
+}
+
+
+/* ========================================= */
+/* REDUÇÃO DE ANIMAÇÕES                       */
+/* ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .volt-personagem,
+    .volt-personagem img,
+    .volt-balao,
+    .volt-opcoes a,
+    .volt-formulario textarea,
+    .volt-formulario button,
+    .btn-enviar,
+    .confirmacao-caixa,
+    .confirmacao-caixa a {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
